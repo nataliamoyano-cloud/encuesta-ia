@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uso de la IA · Encuesta ARCO Consultores</title>
+<meta name="description" content="Encuesta de ARCO Consultores sobre el uso de la inteligencia artificial en sostenibilidad. Toma menos de tres minutos.">
+<link rel="icon" type="image/png" href="assets/arco-logo-verde.png">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<!-- ====== VISTA 1: PORTADA ====== -->
+<section id="vista-portada" class="vista activa">
+  <header class="hero">
+    <div class="hero__deco" aria-hidden="true"></div>
+    <div class="contenedor hero__inner">
+      <img class="logo logo--blanco" src="assets/arco-logo-blanco.png" alt="ARCO Consultores">
+      <p class="kicker">Sostenibilidad con criterio técnico · Estrategia basada en evidencia · Decisiones con impacto</p>
+      <h1>Queremos conocer<br><span class="verde">su opinión</span> sobre<br>el uso de la IA.</h1>
+      <p class="hero__texto">
+        En ARCO Consultores estamos aprendiendo sobre las oportunidades y los retos de la
+        inteligencia artificial. Antes de dar el siguiente paso, queremos hacerlo de la mano de
+        ustedes: de manera ética, segura y alineada con las expectativas de nuestros clientes y
+        potenciales clientes.
+      </p>
+      <p class="hero__texto">
+        Responder esta encuesta toma <strong>menos de tres minutos</strong>. Las respuestas serán
+        analizadas de manera agregada y le enviaremos los principales resultados, tendencias y
+        recomendaciones del estudio.
+      </p>
+      <button class="btn btn--verde" data-ir="intro">Responder la encuesta <span aria-hidden="true">→</span></button>
+    </div>
+  </header>
+</section>
+
+<!-- ====== VISTA 2: ANTES DE EMPEZAR ====== -->
+<section id="vista-intro" class="vista">
+  <div class="barra-aviso">
+    <div class="contenedor barra-aviso__inner">
+      <span class="barra-aviso__icono" aria-hidden="true">✓</span>
+      <strong>Encuesta sobre el uso de la IA</strong>
+      <span class="barra-aviso__sep">·</span>
+      <span>Menos de 3 minutos</span>
+    </div>
+  </div>
+  <div class="contenedor grid-intro">
+    <div>
+      <p class="kicker kicker--oscuro">¿Qué vamos a preguntarle?</p>
+      <h2>Ocho preguntas cortas sobre IA y sostenibilidad.</h2>
+      <ol class="lista-pasos">
+        <li>
+          <span class="lista-pasos__num">1</span>
+          <div>
+            <h3>Su contexto</h3>
+            <p>Sector al que pertenece su organización y su rol dentro de ella.</p>
+          </div>
+        </li>
+        <li>
+          <span class="lista-pasos__num">2</span>
+          <div>
+            <h3>El uso actual de la IA</h3>
+            <p>Si su organización permite hoy el uso de herramientas de inteligencia artificial y bajo qué condiciones.</p>
+          </div>
+        </li>
+        <li>
+          <span class="lista-pasos__num">3</span>
+          <div>
+            <h3>Dónde aporta valor</h3>
+            <p>Las actividades de sostenibilidad en las que la IA se usa —o se usaría— con mayor utilidad.</p>
+          </div>
+        </li>
+        <li>
+          <span class="lista-pasos__num">4</span>
+          <div>
+            <h3>Dónde están los límites</h3>
+            <p>Los usos que no estaría dispuesto(a) a permitir bajo ninguna circunstancia.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+    <aside class="tarjeta tarjeta--destacada">
+      <h3 class="tarjeta__titulo">Antes de comenzar</h3>
+      <p class="tarjeta__texto">
+        La primera pregunta es la autorización para el tratamiento de sus datos personales.
+        Puede responder la encuesta aunque no autorice: en ese caso no le pediremos su nombre
+        ni su correo, y sus respuestas se registrarán de forma anónima.
+      </p>
+      <p class="tarjeta__texto">
+        Sus respuestas serán analizadas de forma agregada. El correo registrado se utilizará
+        únicamente para compartir los resultados, las tendencias y las recomendaciones derivadas
+        del estudio, y para contactarle si así lo autorizó.
+      </p>
+      <button class="btn btn--verde btn--bloque" data-ir="encuesta">Comenzar <span aria-hidden="true">→</span></button>
+    </aside>
+  </div>
+</section>
+
+<!-- ====== VISTA 3: ENCUESTA ====== -->
+<section id="vista-encuesta" class="vista">
+  <div class="contenedor contenedor--angosto">
+    <form id="formulario" class="tarjeta tarjeta--pregunta" novalidate>
+      <div class="pregunta__cabecera">
+        <div class="progreso"><div class="progreso__barra" id="progreso-barra"></div></div>
+        <p class="progreso__texto" id="progreso-texto">Pregunta 1 de 8</p>
+      </div>
+
+      <div id="pregunta-contenido"></div>
+
+      <p class="error" id="error-mensaje" role="alert" hidden></p>
+
+      <div class="acciones">
+        <button type="button" class="btn btn--fantasma" id="btn-atras"><span aria-hidden="true">←</span> Atrás</button>
+        <button type="submit" class="btn btn--verde" id="btn-siguiente">Siguiente <span aria-hidden="true">→</span></button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ====== VISTA 4: GRACIAS ====== -->
+<section id="vista-gracias" class="vista">
+  <div class="contenedor contenedor--angosto">
+    <div class="tarjeta tarjeta--final">
+      <div class="check" aria-hidden="true">✓</div>
+      <h2>¡Gracias por ayudarnos a construir una visión más responsable sobre la inteligencia artificial!</h2>
+      <p>
+        Sus respuestas serán analizadas de forma agregada. El correo registrado se utilizará
+        únicamente para compartir los resultados, las tendencias y las recomendaciones derivadas
+        del estudio, y para contactarle si así lo autorizó.
+      </p>
+      <p class="tarjeta__firma">ARCO Consultores</p>
+    </div>
+  </div>
+</section>
+
+<!-- ====== VISTA 5: ERROR DE ENVÍO ====== -->
+<section id="vista-error" class="vista">
+  <div class="contenedor contenedor--angosto">
+    <div class="tarjeta tarjeta--final">
+      <div class="check check--error" aria-hidden="true">!</div>
+      <h2>No pudimos registrar sus respuestas</h2>
+      <p>Revise su conexión a internet e inténtelo de nuevo. Sus respuestas siguen guardadas en este dispositivo.</p>
+      <button class="btn btn--verde" id="btn-reintentar">Reintentar envío</button>
+    </div>
+  </div>
+</section>
+
+<footer class="pie">
+  <div class="contenedor pie__inner">
+    <img class="logo logo--blanco logo--pie" src="assets/arco-logo-blanco.png" alt="ARCO Consultores">
+    <span>Sostenibilidad con criterio técnico · Estrategia basada en evidencia</span>
+  </div>
+</footer>
+
+<script src="assets/preguntas.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,417 @@
+/* =========================================================
+   ARCO CONSULTORES - Encuesta "Uso de la IA"
+
+   Los colores, la tipografía y los espaciados vienen del
+   Manual de Identidad Corporativa de ARCO (páginas 8 a 13),
+   tal como están recogidos en el design system de ARCO LAB:
+   Desktop/ARCOLAB/design_handoff_arco_lab/design-system/tokens/
+
+   Verde ARCO #8CC63F es el color principal. El azul, el
+   amarillo y el morado son secundarios. El manual indica que
+   el texto nunca debe superar el 70 % de negro.
+   ========================================================= */
+
+:root {
+  /* --- Colores del manual (valores exactos) --- */
+  --arco-verde:    #8CC63F;
+  --arco-azul:     #006699;
+  --arco-amarillo: #EFC545;
+  --arco-morado:   #6D3C7D;
+
+  /* Verde oscuro: no está en el manual impreso. Es el fondo
+     que ya usa la landing de ARCO en la web; se conserva para
+     que la encuesta se vea como parte del mismo sitio. */
+  --verde-fondo:  #0E3B2E;
+
+  --verde-hover:  #77A836;  /* verde 85 % + negro, para hover */
+  --verde-suave:  #F3F9EA;  /* verde al 6 %, fondos sutiles */
+
+  /* --- Texto: máximo 70 % de negro, según el manual --- */
+  --texto:        rgba(0, 0, 0, .70);
+  --texto-suave:  rgba(0, 0, 0, .50);
+  --borde:        rgba(0, 0, 0, .12);
+  --borde-fuerte: rgba(0, 0, 0, .25);
+
+  --blanco:       #FFFFFF;
+  --crema:        #F7F9F5;
+  --rojo:         #C0392B;   /* fuera del manual: solo para errores */
+
+  /* --- Tipografía del manual: Malgun Gothic --- */
+  --fuente: 'Malgun Gothic', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* --- Radios, sombras y tiempos del design system --- */
+  --radio-sm: 6px;
+  --radio-md: 10px;
+  --radio-lg: 16px;
+  --radio-pill: 999px;
+
+  --sombra-sm: 0 1px 2px rgba(0,0,0,.06), 0 1px 1px rgba(0,0,0,.04);
+  --sombra-md: 0 4px 12px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.06);
+  --sombra-lg: 0 12px 32px rgba(0,0,0,.12), 0 2px 6px rgba(0,0,0,.06);
+
+  --ease: cubic-bezier(.4, 0, .2, 1);
+  --rapido: 120ms;
+  --normal: 180ms;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font: 400 1rem/1.6 var(--fuente);
+  color: var(--texto);
+  background: var(--crema);
+  -webkit-font-smoothing: antialiased;
+}
+
+.contenedor {
+  width: min(1100px, 100% - 3rem);
+  margin-inline: auto;
+}
+.contenedor--angosto { width: min(620px, 100% - 2rem); }
+
+/* ---------- Vistas ---------- */
+.vista { display: none; }
+.vista.activa { display: block; flex: 1 0 auto; animation: aparecer .28s var(--ease); }
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- Botones ---------- */
+.btn {
+  font-family: var(--fuente);
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radio-md);
+  padding: .9rem 1.6rem;
+  cursor: pointer;
+  transition: transform var(--rapido) var(--ease),
+              background var(--rapido) var(--ease),
+              box-shadow var(--rapido) var(--ease);
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: none; }
+.btn:focus-visible { outline: 3px solid var(--arco-azul); outline-offset: 3px; }
+
+.btn--verde {
+  background: var(--arco-verde);
+  /* El design system propone texto blanco sobre el verde, pero esa
+     combinación da 1,9:1 de contraste (ilegible). Se usa el negro
+     al 75 % del manual, que da 7:1. Blanco solo sobre azul/morado. */
+  color: rgba(0, 0, 0, .75);
+  box-shadow: var(--sombra-md);
+}
+.btn--verde:hover { background: var(--verde-hover); }
+.btn--verde[disabled] { opacity: .6; cursor: progress; transform: none; }
+
+.btn--fantasma {
+  background: var(--blanco);
+  color: var(--texto);
+  border: 1px solid var(--borde);
+}
+.btn--fantasma:hover { background: var(--crema); border-color: var(--borde-fuerte); }
+
+.btn--bloque { width: 100%; margin-top: .5rem; }
+
+/* ---------- Portada ---------- */
+.hero {
+  position: relative;
+  background: var(--verde-fondo);
+  color: var(--blanco);
+  overflow: hidden;
+  padding: 4rem 0 5rem;
+}
+.hero__deco {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 88% 8%,  transparent 118px, rgba(255,255,255,.05) 119px, rgba(255,255,255,.05) 150px, transparent 151px),
+    radial-gradient(circle at 82% 78%, rgba(255,255,255,.04) 260px, transparent 261px);
+  pointer-events: none;
+}
+.hero__inner { position: relative; }
+
+.logo { display: block; height: 58px; width: auto; margin-bottom: 2.4rem; }
+/* El archivo original del logo blanco es gris claro (#E6E6E6);
+   sobre el verde oscuro se lleva a blanco puro sin alterar el trazo. */
+.logo--blanco { filter: brightness(0) invert(1); }
+.logo--pie { height: 28px; opacity: .9; margin: 0; }
+
+.kicker {
+  color: var(--arco-verde);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  margin: 0 0 1.2rem;
+}
+.kicker--oscuro { color: var(--verde-hover); }
+
+.hero h1 {
+  font-size: clamp(2.25rem, 5vw, 3rem);   /* display: 48 px */
+  line-height: 1.1;
+  font-weight: 600;
+  margin: 0 0 1.6rem;
+  max-width: 16ch;
+}
+.verde { color: var(--arco-verde); }
+
+.hero__texto {
+  max-width: 52ch;
+  font-size: 1.0625rem;
+  color: rgba(255,255,255,.85);
+  margin: 0 0 1rem;
+}
+.hero .btn { margin-top: 1.4rem; }
+
+/* ---------- Barra de aviso ---------- */
+.barra-aviso {
+  background: var(--arco-amarillo);
+  color: rgba(0,0,0,.75);
+  font-size: .875rem;
+  padding: .8rem 0;
+}
+.barra-aviso__inner { display: flex; align-items: center; gap: .55rem; flex-wrap: wrap; }
+.barra-aviso__icono {
+  display: grid; place-items: center;
+  width: 22px; height: 22px;
+  border: 2px solid rgba(0,0,0,.7);
+  border-radius: var(--radio-sm);
+  font-size: .7rem; font-weight: 700;
+}
+.barra-aviso__sep { opacity: .5; }
+
+/* ---------- Intro ---------- */
+.grid-intro {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap: 3.5rem;
+  padding: 3.5rem 0 4rem;
+  align-items: start;
+}
+.grid-intro h2 {
+  font-size: 1.75rem;      /* h2 del design system */
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0 0 2rem;
+  max-width: 20ch;
+}
+
+.lista-pasos { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; }
+.lista-pasos li { display: flex; gap: 1rem; }
+.lista-pasos__num {
+  flex: none;
+  width: 26px; height: 26px;
+  border-radius: var(--radio-pill);
+  background: var(--arco-verde);
+  color: rgba(0, 0, 0, .75);
+  display: grid; place-items: center;
+  font-size: .8125rem; font-weight: 600;
+  margin-top: .2rem;
+}
+/* Los pasos usan los colores secundarios del manual, igual que
+   los capítulos en las presentaciones de ARCO. */
+.lista-pasos li:nth-child(2) .lista-pasos__num { background: var(--arco-azul); color: var(--blanco); }
+.lista-pasos li:nth-child(3) .lista-pasos__num { background: var(--arco-amarillo); color: rgba(0,0,0,.7); }
+.lista-pasos li:nth-child(4) .lista-pasos__num { background: var(--arco-morado); color: var(--blanco); }
+
+.lista-pasos h3 { margin: 0 0 .2rem; font-size: 1.0625rem; font-weight: 600; }
+.lista-pasos p  { margin: 0; color: var(--texto-suave); font-size: .9375rem; }
+
+/* ---------- Tarjetas ---------- */
+.tarjeta {
+  background: var(--blanco);
+  border-radius: var(--radio-lg);
+  box-shadow: var(--sombra-lg);
+  padding: 2rem;
+}
+.tarjeta--destacada { border-top: 4px solid var(--arco-verde); }
+.tarjeta__titulo { margin: 0 0 .8rem; font-size: 1.375rem; font-weight: 600; }
+.tarjeta__texto  { margin: 0 0 1rem; color: var(--texto-suave); font-size: .9375rem; }
+
+/* ---------- Encuesta ---------- */
+#vista-encuesta { padding: 3rem 0 4rem; }
+
+.tarjeta--pregunta { border-top: 4px solid var(--arco-verde); padding: 2rem 2rem 1.75rem; }
+
+.pregunta__cabecera { margin-bottom: 1.6rem; }
+.progreso {
+  height: 5px;
+  background: var(--borde);
+  border-radius: var(--radio-pill);
+  overflow: hidden;
+  margin-bottom: .55rem;
+}
+.progreso__barra {
+  height: 100%;
+  width: 0;
+  background: var(--arco-verde);
+  border-radius: var(--radio-pill);
+  transition: width var(--normal) var(--ease);
+}
+.progreso__texto {
+  margin: 0;
+  text-align: right;
+  font-size: .75rem;
+  font-weight: 500;
+  color: var(--texto-suave);
+}
+
+.pregunta__bloque {
+  color: var(--verde-hover);
+  font-size: .8125rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  margin: 0 0 .5rem;
+}
+.pregunta__texto {
+  font-size: 1.375rem;     /* h3 del design system */
+  line-height: 1.3;
+  font-weight: 600;
+  margin: 0 0 .4rem;
+}
+.pregunta__ayuda { margin: 0 0 1.3rem; color: var(--texto-suave); font-size: .875rem; }
+
+/* Opciones */
+.opciones { display: grid; gap: .6rem; margin-bottom: .4rem; }
+
+.opcion {
+  display: flex;
+  align-items: flex-start;
+  gap: .85rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-md);
+  padding: .9rem 1rem;
+  cursor: pointer;
+  transition: border-color var(--rapido) var(--ease), background var(--rapido) var(--ease);
+  font-size: .9375rem;
+}
+.opcion:hover { border-color: var(--arco-verde); }
+.opcion input {
+  position: absolute;
+  opacity: 0;
+  width: 1px; height: 1px;
+  margin: 0;
+  pointer-events: none;
+}
+/* Contorno visible cuando se navega con teclado */
+.opcion input:focus-visible + .opcion__marca {
+  outline: 3px solid var(--arco-azul);
+  outline-offset: 2px;
+}
+
+.opcion__marca {
+  flex: none;
+  width: 26px; height: 26px;
+  border: 1px solid var(--borde-fuerte);
+  border-radius: var(--radio-pill);
+  display: grid; place-items: center;
+  font-size: .75rem;
+  font-weight: 600;
+  color: var(--texto-suave);
+  background: var(--blanco);
+  transition: all var(--rapido) var(--ease);
+}
+.opcion--multiple .opcion__marca { border-radius: var(--radio-sm); }
+
+.opcion.seleccionada {
+  border-color: var(--arco-verde);
+  background: var(--verde-suave);
+}
+.opcion.seleccionada .opcion__marca {
+  background: var(--arco-verde);
+  border-color: var(--arco-verde);
+  color: rgba(0, 0, 0, .75);
+}
+
+/* Campo de texto */
+.campo {
+  width: 100%;
+  font-family: var(--fuente);
+  font-size: 1rem;
+  color: var(--texto);
+  padding: .85rem 1rem;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-md);
+  background: var(--blanco);
+}
+.campo:focus {
+  outline: none;
+  border-color: var(--arco-verde);
+  box-shadow: 0 0 0 3px var(--verde-suave);
+}
+.campo--otro { margin-top: .5rem; font-size: .9375rem; }
+
+.contador {
+  font-size: .75rem;
+  color: var(--texto-suave);
+  margin: .7rem 0 0;
+  text-align: right;
+}
+
+.error {
+  color: var(--rojo);
+  font-size: .875rem;
+  margin: .9rem 0 0;
+  font-weight: 500;
+}
+
+.acciones {
+  display: flex;
+  gap: .8rem;
+  margin-top: 1.6rem;
+}
+.acciones .btn--verde { flex: 1; }
+
+/* ---------- Gracias / Error ---------- */
+#vista-gracias, #vista-error { padding: 4rem 0 5rem; }
+.tarjeta--final { text-align: center; border-top: 4px solid var(--arco-verde); padding: 3rem 2rem; }
+.tarjeta--final h2 {
+  font-size: 1.375rem;
+  line-height: 1.35;
+  font-weight: 600;
+  margin: 0 0 1rem;
+}
+.tarjeta--final p { color: var(--texto-suave); font-size: .9375rem; margin: 0 0 1rem; }
+.tarjeta__firma { color: var(--texto); font-weight: 600; margin-top: 1.5rem !important; }
+
+.check {
+  width: 62px; height: 62px;
+  margin: 0 auto 1.5rem;
+  border-radius: var(--radio-pill);
+  background: var(--arco-verde);
+  color: rgba(0, 0, 0, .75);
+  display: grid; place-items: center;
+  font-size: 1.9rem; font-weight: 700;
+}
+.check--error { background: #FBE3E0; color: var(--rojo); }
+
+/* ---------- Pie ---------- */
+.pie {
+  margin-top: auto;
+  background: var(--verde-fondo);
+  color: rgba(255,255,255,.7);
+  font-size: .8125rem;
+  padding: 1.75rem 0;
+}
+.pie__inner { display: flex; align-items: center; justify-content: center; gap: .9rem; flex-wrap: wrap; }
+
+/* ---------- Móvil ---------- */
+@media (max-width: 860px) {
+  .grid-intro { grid-template-columns: 1fr; gap: 2.5rem; padding: 2.5rem 0 3rem; }
+  .hero { padding: 3rem 0 3.5rem; }
+  .contenedor { width: min(1100px, 100% - 2.5rem); }
+  .tarjeta, .tarjeta--pregunta { padding: 1.5rem; }
+  .logo { height: 46px; }
+  .acciones { flex-direction: column-reverse; }
+  .acciones .btn { width: 100%; }
+}
